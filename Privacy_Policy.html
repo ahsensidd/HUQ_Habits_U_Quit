@@ -34,31 +34,32 @@
 </div>
 
 <div class="section">
-<h2>2. No Collection or Processing of Personal Data</h2>
-<p>We do not collect, store, transmit, or otherwise process personal data through the App. This includes, without limitation:</p>
+<h2>2. Information We Collect</h2>
+<p>Your journal entries, habit tracking, and other recovery content are stored locally on your device and are not uploaded to our servers. However, the App does send a limited amount of other information off your device:</p>
 <ul>
-<li>Names, email addresses, or identifying information</li>
-<li>Journal entries, reflections, or written content</li>
-<li>Habit tracking data or behavioral information</li>
-<li>Any user-generated content created within the App</li>
+<li><strong>An anonymous account identifier</strong> — created automatically on first launch (via Firebase Anonymous Authentication) so your subscription and scholarship status can be checked. If you choose to sign in with Google or Apple, we also receive the name/email those providers share, and link it to this identifier.</li>
+<li><strong>Scholarship-extension requests</strong> — new subscriptions already include a free trial managed by the App Store/Play Store. If you've used that trial and ask for more time, we store the request (type and timestamp) tied to your account identifier so it can be reviewed. If approved, the extra time is granted as a promotional entitlement through our payment processor (RevenueCat) — see Section 4 — not by us directly.</li>
+<li><strong>Usage analytics</strong> — we use PostHog to understand how the App is used (e.g. which screens are opened, streak milestones reached), tied to your anonymous account identifier.</li>
+<li><strong>Crash and error reports</strong> — we use Sentry to receive crash reports and error logs, which can include device information and app stack traces, to help us fix bugs.</li>
+<li><strong>Feature configuration</strong> — the App fetches remote configuration flags to enable or disable features; this request does not include your personal content.</li>
 </ul>
-<p>All such data remains solely on your device and is not accessible to us.</p>
+<p>We do not collect your name, email, or journal content unless you voluntarily provide it (e.g. by signing in or contacting support).</p>
 </div>
 
 <div class="section">
-<h2>3. Local Device Storage</h2>
-<p>All information entered into the App is stored exclusively on your device. We do not maintain servers that store or process user-generated data.</p>
+<h2>3. Local Device Storage and Your Control</h2>
+<p>Your journal entries, habits, triggers, and day-to-day recovery data are stored on your device, not on our servers. Device-to-device transfer (if you use it) happens directly between your devices over a local WiFi connection, using an encryption key shared only via QR code — it does not pass through our servers.</p>
 <ul>
-<li>We cannot access or retrieve your data</li>
-<li>We cannot restore lost or deleted data</li>
+<li>You can export your locally stored data at any time from Settings → Export My Data</li>
+<li>You can delete your account and all associated server-side records (anonymous identifier, any pending scholarship-extension request) at any time from Settings → Delete Account</li>
 <li>Data may be permanently deleted upon app removal or device reset</li>
 </ul>
-<p>You assume full responsibility for safeguarding your device and data.</p>
+<p>You assume responsibility for safeguarding your device and any locally stored data.</p>
 </div>
 
 <div class="section">
 <h2>4. Third-Party Services and Payments</h2>
-<p>The App uses third-party services for subscription management and payment processing (e.g., RevenueCat, Apple App Store, Google Play).</p>
+<p>The App uses third-party services for subscription management and payment processing (e.g., RevenueCat, Apple App Store, Google Play). Any free trial on a subscription is offered and managed entirely by the App Store or Play Store, not by us.</p>
 <p>These providers may process limited information necessary to complete transactions, including:</p>
 <ul>
 <li>Subscription status and billing information</li>
@@ -79,8 +80,8 @@
 </div>
 
 <div class="section">
-<h2>6. No Data Selling or Tracking</h2>
-<p>We do not sell, rent, share, or monetize user data. The App does not use tracking technologies, analytics tools, or advertising frameworks.</p>
+<h2>6. No Data Selling</h2>
+<p>We do not sell, rent, or share your data for advertising purposes, and the App does not use advertising frameworks. As described in Section 2, we do use analytics (PostHog) and crash reporting (Sentry) to operate and improve the App — this data is used only for that purpose and is not sold.</p>
 </div>
 
 <div class="section">
@@ -116,9 +117,10 @@
 <div class="section summary">
 <h2>Summary</h2>
 <ul>
-<li>No personal data is collected</li>
-<li>All data stays on your device</li>
-<li>No tracking or analytics</li>
+<li>Your journal entries and habit data stay on your device</li>
+<li>We use an anonymous account identifier, analytics (PostHog), and crash reporting (Sentry) to run and improve the App</li>
+<li>We never sell your data</li>
+<li>You can export or delete your data at any time from Settings</li>
 <li>No guaranteed results</li>
 </ul>
 </div>
