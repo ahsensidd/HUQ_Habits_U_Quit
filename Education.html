@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Education Hub – HUQ</title>
+  <title>Addiction Education – HUQ</title>
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -134,52 +134,40 @@
       padding: 24px 20px 10px;
     }
 
-    /* ── Category grid ── */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 0 16px 8px;
-    }
-    .cat-card {
+    /* ── Accordion (home) ── */
+    .accordion { padding: 4px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
+    .accordion-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 18px 14px 16px;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
-      -webkit-tap-highlight-color: transparent;
-      text-align: left;
+      overflow: hidden;
     }
-    .cat-card:active { transform: scale(0.97); background: var(--surface2); }
-    .cat-card-icon { font-size: 32px; margin-bottom: 10px; display: block; }
-    .cat-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
-    .cat-card-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .cat-card-arrow { font-size: 18px; color: var(--primary); font-weight: 300; margin-top: 10px; display: block; }
-
-    /* General topics get a teal left border accent */
-    .cat-card.general { border-left: 3px solid var(--primary); }
-
-    /* ── Category page ── */
-    .cat-hero {
-      background: var(--primary-dim);
-      border-bottom: 1px solid var(--border);
-      padding: 24px 20px;
+    .accordion-header {
+      padding: 18px 16px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    .cat-hero-icon { font-size: 44px; flex-shrink: 0; }
-    .cat-hero-title { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
-    .cat-hero-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+    .accordion-header:active { background: var(--surface2); }
+    .accordion-icon { font-size: 30px; flex-shrink: 0; }
+    .accordion-header-body { flex: 1; }
+    .accordion-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .accordion-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .accordion-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .accordion-chevron { font-size: 13px; color: var(--primary); font-weight: 700; flex-shrink: 0; transition: transform var(--transition); }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height var(--transition); }
+    .accordion-body-inner { padding: 0 12px 12px; }
 
-    /* ── Topic list ── */
-    .topic-list { padding: 12px 16px 40px; display: flex; flex-direction: column; gap: 10px; }
+    /* ── Topic list (inside accordion) ── */
+    .topic-list { display: flex; flex-direction: column; gap: 8px; }
     .topic-card {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -189,12 +177,12 @@
     }
     .topic-card:active { background: var(--surface2); transform: scale(0.98); }
     .topic-card-num {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--primary-dim);
       color: var(--primary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -202,70 +190,57 @@
       flex-shrink: 0;
     }
     .topic-card-body { flex: 1; }
-    .topic-card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .topic-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .topic-card-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
     .topic-card-arrow { font-size: 20px; color: var(--muted); flex-shrink: 0; }
-    .topic-card.has-video .topic-card-num { background: var(--primary); color: #fff; }
-    .topic-card.has-video .topic-card-arrow { color: var(--primary); }
 
-    /* ── Video page ── */
-    .video-hero {
+    /* ── Article page ── */
+    .article-hero {
       background: var(--primary-dim);
       border-bottom: 1px solid var(--border);
       padding: 20px;
     }
-    .video-hero-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
-    .video-hero-desc { font-size: 14px; color: var(--text2); line-height: 1.55; }
+    .article-hero-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .article-hero-desc { font-size: 14px; color: var(--text2); line-height: 1.55; }
 
-    .video-wrap {
+    .article-body {
       margin: 20px 16px;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: #000;
-      aspect-ratio: 16/9;
-      position: relative;
-    }
-    .video-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    .video-placeholder {
-      width: 100%;
-      height: 100%;
-      background: var(--placeholder-bg);
-      border: 2px dashed var(--border);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--muted);
-      text-align: center;
-      padding: 24px;
-    }
-    .video-placeholder-icon { font-size: 42px; opacity: 0.5; }
-    .video-placeholder-text { font-size: 15px; font-weight: 600; }
-    .video-placeholder-sub { font-size: 12px; opacity: 0.7; }
-
-    .video-notes {
-      margin: 0 16px 40px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px 16px;
     }
-    .video-notes-label {
+    .article-text { font-size: 15px; color: var(--text2); line-height: 1.7; white-space: pre-line; }
+
+    /* ── Article prev/next nav ── */
+    .article-nav { display: flex; gap: 10px; margin: 0 16px 40px; }
+    .article-nav-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .article-nav-btn:active { background: var(--surface2); }
+    .article-nav-label {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
-    .video-notes-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+    .article-nav-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .article-nav-btn.next { text-align: right; }
+    .article-nav-btn.next .article-nav-label { justify-content: flex-end; }
 
     /* ── Bottom padding ── */
     .pb { height: 32px; }
@@ -286,54 +261,32 @@
 
     <div class="home-hero">
       <span class="home-hero-icon">🎓</span>
-      <h1>Recovery Education</h1>
-      <p>Evidence-based videos and Islamic guidance to support every stage of your journey.</p>
+      <h1>Addiction Education</h1>
+      <p>A structured path from understanding addiction to breaking free of it — rooted in psychology and Islamic guidance.</p>
     </div>
 
-    <p class="section-label">General Topics</p>
-    <div class="cat-grid" id="general-grid"></div>
-
-    <p class="section-label">Specific Addictions</p>
-    <div class="cat-grid" id="specific-grid"></div>
+    <p class="section-label">Course Topics</p>
+    <div class="accordion" id="topics-accordion"></div>
 
     <div class="pb"></div>
   </div>
 
   <!-- ═══════════════════════════════════════════════
-       VIEW: CATEGORY
-  ════════════════════════════════════════════════ -->
-  <div id="view-category" class="view">
-    <div class="top-bar">
-      <button class="back-btn" onclick="showHome()">&#8592; Back</button>
-      <span class="top-bar-title" id="cat-bar-title"></span>
-    </div>
-    <div class="cat-hero">
-      <span class="cat-hero-icon" id="cat-icon"></span>
-      <div>
-        <div class="cat-hero-title" id="cat-title"></div>
-        <div class="cat-hero-desc" id="cat-desc"></div>
-      </div>
-    </div>
-    <div class="topic-list" id="topic-list"></div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       VIEW: TOPIC / VIDEO
+       VIEW: ARTICLE
   ════════════════════════════════════════════════ -->
   <div id="view-topic" class="view">
     <div class="top-bar">
       <button class="back-btn" id="topic-back-btn">&#8592; Back</button>
       <span class="top-bar-title" id="topic-bar-title"></span>
     </div>
-    <div class="video-hero">
-      <div class="video-hero-title" id="topic-title"></div>
-      <div class="video-hero-desc" id="topic-desc"></div>
+    <div class="article-hero">
+      <div class="article-hero-title" id="topic-title"></div>
+      <div class="article-hero-desc" id="topic-desc"></div>
     </div>
-    <div class="video-wrap" id="video-container"></div>
-    <div class="video-notes">
-      <div class="video-notes-label">About this topic</div>
-      <div class="video-notes-text" id="topic-notes"></div>
+    <div class="article-body">
+      <div class="article-text" id="topic-notes"></div>
     </div>
+    <div class="article-nav" id="article-nav"></div>
   </div>
 
 </div>
@@ -353,171 +306,71 @@
 // DATA
 // ──────────────────────────────────────────────
 const categories = [
-  // ── GENERAL ──────────────────────────────────
   {
-    id: 'understanding', icon: '🧠', type: 'general',
-    title: 'Understanding Addiction',
-    desc: 'The science behind addiction and habit formation',
+    id: 'foundations', icon: '🧠', type: 'general',
+    title: 'Foundations of Addiction',
+    desc: 'What addiction actually is, and why it takes hold',
     topics: [
-      { id: 'u1', title: 'What is Addiction?',           desc: 'A scientific overview of addiction and dependency',          videoId: '', notes: 'Explore the medical and psychological definition of addiction, how it differs from casual use, and why it\'s considered a brain disorder rather than a moral failing.' },
-      { id: 'u2', title: 'How Habits Form & Break',      desc: 'The neurological basis of habit loops',                      videoId: '', notes: 'Learn about the basal ganglia\'s role in habit formation, the cue-routine-reward cycle, and what neuroscience tells us about lasting behaviour change.' },
-      { id: 'u3', title: 'The Dopamine Trap',            desc: 'How reward systems drive compulsive behaviour',               videoId: '', notes: 'Understand how dopamine creates anticipation rather than pleasure, why addictive behaviours hijack this system, and how the brain adjusts to over-stimulation.' },
-      { id: 'u4', title: 'Why Willpower Isn\'t Enough',  desc: 'Beyond self-control — what actually works',                  videoId: '', notes: 'Research shows willpower is a limited resource that depletes. Discover the evidence-based strategies that actually produce lasting change.' },
-      { id: 'u5', title: 'Triggers & Environment',       desc: 'How your surroundings shape your behaviour',                 videoId: '', notes: 'Environmental cues silently drive compulsive behaviour. Learn how to identify, restructure, and disarm the contexts that trigger your habit.' },
-      { id: 'u6', title: 'Addiction vs. Dependency',     desc: 'Understanding the key differences',                          videoId: '', notes: 'Physical dependency and psychological addiction are related but distinct. This video clarifies the difference and what each means for recovery.' },
+      { id: 'f1', title: 'What is Addiction?', desc: 'Why you lose control of your own body — and how you get it back', notes: 'Addiction is the inability to stop an action, even when you want to. In spiritual terms, it\'s what happens when the lower self — the nafs, driven by desire — takes the driver\'s seat instead of the higher self.\n\nMost people don\'t realize they\'re addicted until they try to stop and can\'t. How does a person lose control of their own body? The truth is, you don\'t lose control exactly — your desires simply get handed the wheel. Little by little, through repetition, they take over decisions that should belong to your higher self.\n\nThe good news is that this process runs in both directions. The same way desires can be given the driver\'s seat, your higher self can be given it back. Nothing about this arrangement is permanent. Every choice you make either strengthens the grip of the lower self or restores authority to the higher self. Recovery isn\'t about becoming a different person — it\'s about putting the right part of yourself back in control.' },
+      { id: 'f2', title: 'The Addict vs. The Non-Addict', desc: 'One avoids the room. The other locks himself in it and hopes to win.', notes: 'There\'s a quiet but important difference in how an addict and a non-addict relate to temptation. The addict struggles against temptation everyday. The non-addict never needs to struggle at all. That gap isn\'t about who has more willpower — it\'s about where they choose to stand.\n\nEven Prophets were not above needing help against overwhelming temptation: Yusuf (peace be upon him) required a miracle from Allah to escape the advances of Zulaikha. If a Prophet needed divine intervention in that moment, it tells you something about how seriously temptation should be taken.\n\nThe addict, more often than they realize, keeps locking themselves in the room with the temptation and then blames themselves when they lose. The non-addict doesn\'t win a harder fight in that room — they simply don\'t go into it. The goal of recovery isn\'t to become someone who can stand next to temptation and resist it through sheer strength. It\'s to become someone who no longer has to stand there at all.' },
+      { id: 'f3', title: 'Is Addiction Reversible?', desc: 'Why "once an addict, always an addict" is categorically false', notes: 'The idea that once an addict, always an addict is categorically false. No sin is beyond repentance, and no state a person falls into is beyond repair. Addiction is not a life sentence — it\'s a condition, and conditions change.\n\nThat said, full recovery is rarely instant. It can take years of consistent sobriety for the brain and body to actually reset — for the neural pathways built during active addiction to weaken and for new, healthier ones to take their place. This isn\'t a sign that something has gone wrong with your recovery; it\'s simply how long rebuilding takes.\n\nIn the early phases, you will likely need real restrictions — boundaries, accountability, limited access to triggers. That\'s normal, not a failure of willpower. As time passes and the underlying pathways weaken, those restrictions will be needed less and less. Eventually, many people reach a point where they can remove the restrictions entirely without relapsing — not because they\'re fighting a permanent war, but because the battlefield itself has changed.' },
+      { id: 'f4', title: 'The Addiction Cycle', desc: 'Trigger, temptation, action, reward — and why it gets easier every time', notes: 'Every addictive behavior runs on the same four-step loop: trigger, temptation, action, reward. Something sets you off, a desire builds, you act on it, and you\'re rewarded with relief or pleasure. That\'s the whole cycle.\n\nThe problem is what happens underneath it. Every time you complete this loop, your brain builds a neural pathway connecting the trigger to the reward. The more you repeat it, the stronger and faster that pathway becomes — which means the cycle literally builds the equipment needed to run itself again, more efficiently each time. This is why addiction accelerates: it isn\'t fighting against your willpower in a fair fight, it\'s rewiring the track under your feet.\n\nGood habits follow the exact same four-step loop. The difference is timing. Most good habits deliver delayed gratification — the reward comes later, after effort. Most bad habits deliver immediate gratification — the reward comes now, with no effort. That one-step difference in timing is most of why one is so much easier to fall into than the other. The key here is to disrupt the addiction cycle for bad habits and to intentionally facillitate it for good habits. Knowing the cycle is the first step to making this a reality.' },
+      { id: 'f5', title: 'Addiction: Disease or Symptom?', desc: 'Addiction doesn\'t come from nowhere — it comes from somewhere', notes: 'Most people experiencing addiction think of themselves as good people with an addiction problem — as if the addiction is an isolated malfunction, unconnected to everything else in their life. But addiction rarely shows up out of nowhere. It is a symptom of a toxic lifestyle, not a random spontaneous event.\n\nSometimes that lifestyle doesn\'t look toxic from any other angle. Someone might be successful, kind, and functional in every visible way — and still be living in conditions that, specifically in relation to this one vulnerability, are corrosive. Isolation, unstructured time, unresolved stress, spiritual neglect, or constant unsupervised access to a trigger can all be toxic inputs even when nothing else in the lifestyle looks broken.\n\nThis reframing matters because it changes the target. Treating addiction like a standalone disease leads people to fight the symptom directly, over and over, with willpower alone. Treating it like a symptom leads you to look at the lifestyle producing it. The good news embedded in this is real: when the lifestyle changes, the addiction tends to lose its root and fade on its own.' },
+      { id: 'f6', title: 'Building Discipline When You Don\'t Have It', desc: 'Forced discipline still counts — the Oreo test and boot camp proof', notes: 'One person can have Oreos in the house and simply not eat them. Another person is fine as long as he never buys them at the store — but if he sees them in front of him, it\'s over. Both are examples of discipline, just at different levels.\n\nThink of military boot camp. No one would call a new recruit naturally disciplined on day one — the discipline is imposed from the outside, through forced structure and removed choices. But run that person through the system long enough, and real, internal discipline starts to grow. Forced discipline is still discipline, because the effect on the self is the same: every time you comply, the lower self gets weakened and the higher self gets a chance to recover its strength.\n\nIf you don\'t currently have the discipline to resist a temptation directly, the honest move isn\'t to keep testing yourself against it and losing. It\'s to build external structure — rules, distance, accountability — until your internal discipline has had enough reps to stand on its own.' },
     ]
   },
   {
-    id: 'recovery', icon: '🌱', type: 'general',
-    title: 'The Recovery Journey',
-    desc: 'What to expect as you heal and grow',
+    id: 'inner', icon: '⚖️', type: 'general',
+    title: 'The Inner Struggle',
+    desc: 'The spiritual and psychological battle beneath the behavior',
     topics: [
-      { id: 'r1', title: 'Stages of Recovery',           desc: 'From contemplation to lasting change',                       videoId: '', notes: 'Recovery follows recognisable stages: pre-contemplation, contemplation, preparation, action, and maintenance. Knowing which stage you\'re in helps you take the right next step.' },
-      { id: 'r2', title: 'What Happens When You Quit',   desc: 'Brain and body changes over time',                           videoId: '', notes: 'A timeline of what happens to your brain chemistry, mood, sleep, and physical health as your body detoxes and begins to heal — hour by hour, day by day.' },
-      { id: 'r3', title: 'Navigating Withdrawal',        desc: 'Physical and emotional challenges of stopping',              videoId: '', notes: 'Withdrawal looks different for every addiction. This video covers what to expect physically and emotionally, and how to prepare for the hardest days.' },
-      { id: 'r4', title: 'Milestones: Day 1 to Year 1',  desc: 'A timeline of recovery milestones',                          videoId: '', notes: 'Celebrating milestones builds momentum. Follow the remarkable changes that occur at 24 hours, 1 week, 30 days, 90 days, and 1 year of freedom.' },
-      { id: 'r5', title: 'Dealing with Relapse',         desc: 'Why it happens and how to recover',                          videoId: '', notes: 'Relapse is a common part of recovery — not a failure. Learn why it happens, the warning signs to catch early, and how to return to your path with clarity.' },
-      { id: 'r6', title: 'Building a New Identity',      desc: 'Becoming the person you want to be',                         videoId: '', notes: 'Lasting recovery requires more than stopping a behaviour — it requires a new self-concept. Explore how identity-based habits and narrative reframing cement lasting change.' },
+      { id: 'n1', title: 'The Role of the Nafs in Addiction', desc: 'The horse and its rider — understanding the war within yourself', notes: 'The nafs is part of the self, and it exists in a constant tug-of-war with the ruh. The nafs and the ruh represent the animalistic and angelic sides of a human being, pulling in opposite directions. A helpful image for this relationship is a wild horse and its rider: if the horse is well fed while the rider is weak then the horse has more control over where it goes. However, if the rider is stronger than the horse then the horse will obediently obey his instructions.\n\nThe horse here is the nafs, and it is fed by desire. The angelic side is fed by the spiritual. When the angelic side is fed consistently, the nafs itself becomes trained over time — it doesn\'t just get overpowered, it actually changes character. The Islamic tradition describes stages of this refinement: nafs al-ammarah - the self that commands evil; nafs al-lawwamah - the blaming self , the self that is torn between good and bad and blames itself when it falls short; and afs al-mutma\'innah, the satisfied self, the self whos desires are fully aligned with Allah.\n\nKeep feeding the angelic side, and eventually your own desires start to align with it voluntarily — you no longer have to fight yourself as hard, because you want what\'s good for you. Neglect it, and the nafs can deteriorate in the other direction — enslaving the self to the lowest of desires.  The direction is always a choice about what you feed.' },
+      { id: 'n2', title: 'Escapism\'s Role in Addiction', desc: 'Addiction rarely fixes anything — it just postpones the problem', notes: 'More often than people realize, addiction isn\'t really about the thing itself — it\'s an escape from something unpleasant. Physical temptation and appetite are rarely the main driver; escapism usually is. The behavior isn\'t the destination, it\'s the exit.\n\nThis matters because it changes what actual recovery requires. It takes real, active effort to build the emotional courage to sit with an unpleasant feeling instead of running from it — boredom, grief, shame, anxiety, whatever it is. That courage isn\'t a nice extra on top of recovery; it\'s close to the center of it.\n\nAddiction doesn\'t fix the underlying feeling. It delays the inevitable confrontation with it, and it typically adds a second problem on top of the first — now you\'re dealing with the original pain and the consequences of how you tried to avoid it. The way out isn\'t to get better at escaping. It\'s to get stronger at staying.' },
+      { id: 'n3', title: 'Trauma\'s Role in Addiction', desc: 'Lifting your burdens onto Allah instead of carrying them alone', notes: 'Trauma is real, and it\'s a significant part of the mental framework underneath many addictions. It often leaves behind emotional baggage the person isn\'t even consciously aware of — baggage that still shapes behavior from somewhere below the surface.\n\nAt some point, though, a decision has to be made: will the trauma continue to hold power over your life, or will its hold be removed once and for all? Both paths are available, but only one of them is chosen deliberately.\n\nAllah is always there to lift burdens off your shoulders and onto His. Dua is one of the most direct ways to do that — speaking the pain honestly rather than carrying it in silence. Prayer, seeking forgiveness, building courage and resilience, and professional therapy are all legitimate, complementary tools for processing trauma rather than just surviving around it. None of these require you to minimize what happened to you. They simply refuse to let what happened to you have the final word.' },
+      { id: 'n4', title: 'The Addiction Identity Crisis', desc: 'Every action is a vote for who you\'re becoming', notes: 'Who are you, really? Are you the addiction, or the person who doesn\'t want it? Are you good, or are you bad? In active addiction, it\'s common to act one way while privately seeing your identity in a completely different way — a quiet, exhausting contradiction running underneath everything.\n\nHere\'s the shift that resolves it: identity is not a mental construct, a decision you make once, or even an action. Identity is a lived reality, built from repetition. Every action you take is effectively a vote for a particular identity. As harsh as it may sound, watching pornography is a vote for the identity of perversion. Using drugs is a vote for the identity of a junkie. The vote accumulates whether you intend it to or not.\n\nSo the real question an addict has to answer isn\'t "will I win this specific moment" — it\'s "which identity do I actually want to keep voting for?" Once that\'s decided, the path becomes concrete: Let\'s give you the identity of a righteous person, what do you actually watch, say, and do, and where do you actually sit? Who are your friends and how do you speak? Define that identity, emulate it with everything you have, and over time — through the accumulated weight of your own votes — you don\'t just act like that person. You become them.' },
+      { id: 'n5', title: 'The Fine Line', desc: 'Stop testing where the line is — you already know', notes: 'Most addicts have already tried to cure their addiction a dozen different ways and what often happens is that there\'s a quiet game that gets played between the limits a person sets for themselves and the part of them that\'s always looking for a loophole. It sounds something like: just how effective is this new solution? Will it fix me in this situation? What about this one? \n\nBut here\'s the honest truth underneath those questions: you already know exactly what crossing those limits feels like. There\'s nothing left to be curious about. The question itself isn\'t really a search for information — it\'s the addiction looking for an opening disguised as innocent curiosity.\n\nThe correct response isn\'t to carefully map the exact boundary and then walk right up to it. It\'s to stay as far from the line as possible, on purpose. Don\'t test its limits. Don\'t try to find the loophole in your own system — because if you try hard enough to find your addiction again, you will succeed. The line isn\'t a wall holding you back, so stop testing it. The line is an atttempt to re-establish your natural boundaries. Define it. Protect it. Then add a buffer zone so you never get close to it. \n\nA world where your red lines are protected? That is what you should be curious about' },
+      { id: 'n6', title: 'Subconscious vs. Conscious', desc: 'Why addiction strikes when you\'re too tired to think', notes: 'In the fight against addiction, the subconscious mind is often the real adversary. Because the brain has learned to rely so heavily on the instant, reliable feel-good effect of the addictive behavior, it stores that shortcut deep in the subconscious — ready to be pulled up automatically whenever it\'s needed.\n\nThis is exactly why addiction so often strikes at the worst possible moments: late at night, when you\'re too tired to think clearly, or after a long day when you\'re emotionally exhausted. In those states, the conscious mind — the part reading an article like this one, or making a plan, or downloading an app to help — simply isn\'t running the show anymore. The subconscious takes over precisely when your guard is down.\n\nThis is why willpower alone, exercised only in conscious moments, isn\'t enough. You have to protect yourself in advance, for the moments when the subconscious is most likely to dominate — removing access, building structure, and setting rules while your conscious mind is still in charge, so that there\'s something standing guard even after it steps away.' },
     ]
   },
   {
-    id: 'coping', icon: '🛡️', type: 'general',
-    title: 'Coping with Urges',
-    desc: 'Practical tools to overcome cravings in the moment',
+    id: 'triggers', icon: '🎯', type: 'general',
+    title: 'Know Your Triggers',
+    desc: 'The hidden, essential, and everyday causes of relapse',
     topics: [
-      { id: 'c1', title: 'Understanding Urges',          desc: 'Why cravings rise and fall like waves',                       videoId: '', notes: 'Urges are time-limited — they always pass. Understand the neurological wave cycle of a craving and why simply waiting is one of the most powerful tools.' },
-      { id: 'c2', title: 'Urge Surfing',                 desc: 'Riding out cravings without giving in',                      videoId: '', notes: 'A mindfulness-based technique from addiction psychology. Learn to observe a craving as a wave — to ride it without wiping out.' },
-      { id: 'c3', title: 'Emergency Coping Toolkit',     desc: 'What to do in the first 10 critical minutes',               videoId: '', notes: 'Build a personal toolkit of rapid interventions: breathing techniques, physical interrupts, the 5-4-3-2-1 grounding method, and distraction strategies.' },
-      { id: 'c4', title: 'Identifying Your Triggers',    desc: 'Mapping the situations that lead to slips',                  videoId: '', notes: 'Triggers are specific, predictable, and mappable. This video walks through the T.H.A.L.T. framework (Tired, Hungry, Angry, Lonely, Tired) and personalised trigger mapping.' },
-      { id: 'c5', title: 'Mindfulness for Cravings',     desc: 'Presence-based techniques that work',                        videoId: '', notes: 'Mindfulness doesn\'t mean emptying your mind — it means watching your mind without being controlled by it. Practical exercises for dealing with cravings in real time.' },
-      { id: 'c6', title: 'Creating a Crisis Plan',       desc: 'Preparing before the next urge hits',                        videoId: '', notes: 'The worst time to make decisions is during a craving. A pre-written crisis plan gives you a script to follow before your rational mind gets overridden.' },
+      { id: 't1', title: 'Hidden Triggers', desc: 'There\'s no such thing as getting triggered "out of nowhere"', notes: 'A relapse can feel like it comes out of nowhere. One moment you\'re fine, and the next, you\'re caught in an old habit. Thankfully, this is almost never the case.\n\nRelapse always has a cause, but sometimes its just something that has been building beneath the surface. A feeling, situation, or routine has made you vulnerable without you realizing it.\n\nHere are some common hidden triggers:\n\nBoredom: When life feels dull, your brain looks for stimulation. Prepare a list of activities you can turn to when you have nothing to do, and practice being comfortable with quiet moments.\n\nLoneliness: Sometimes, what feels like an urge is actually a need for connection. Reach out to someone or find a healthier way to meet that emotional need.Sometimes all it takes is a simple phone call.\n\nFatigue: When you\'re tired, resisting temptation becomes harder. If you tend to relapse late at night, early morning, or after lunch, prioritize sleep and remove easy access to your triggers before you\'re exhausted.\n\nTime of day: Certain hours may become associated with your habits. If you regularly struggle at a particular time, plan a different activity or routine for that window.\n\nScreen time: You could be perfectly fine scrolling for 30 minutes, but at 45 minutes something goes wrong. Scrolling can gradually lead you toward triggering content without a conscious decision. Notice when your browsing becomes automatic, and set boundaries before you reach that point.\n\nStress: Sometimes, you\'re not seeking pleasure as much as relief. When difficult emotions arise, pause and ask yourself what you\'re trying to escape. Try walking, journaling, praying, or talking to someone instead. Accept that good and bad feelings are normal instead of seeking an escape\n\nLearn your patterns.\n\nFor one week, whenever you experience a strong urge, ask yourself: What am I feeling? What was I doing beforehand? What do I actually need right now? And, what can help me in this situation in the future?\n\nYou won\'t always identify the triggers right away, but over time you will be able to map them with greater accuracy. And with this knowledge, you can change your response before the habit takes over.'},
+      { id: 't2', title: 'Essential Triggers', desc: 'The one thing that must be present for relapse to happen at all', notes: 'An essential trigger is a precondition — something that must be present for a relapse to be possible at all, regardless of everything else going on. Take away the essential trigger, and the relapse literally cannot occur, no matter how strong the urge is.\n\nPrivacy is the clearest example for pornography addiction. It\'s almost unimaginable for someone to act out in a way where their family could actually see them — privacy isn\'t just preferred, it\'s required. Remove it, and the behavior has nowhere to happen.\n\nMoney works the same way for drug addiction. Without any money, a person is physically prevented from buying anything, no matter how intense the craving gets. The craving can scream as loud as it wants; it has no way to translate into action.\n\nThis is one of the most practical levers you have. You may not be able to eliminate a craving directly, but you can often identify and remove the one essential ingredient your specific addiction cannot function without — and that alone can make relapse structurally impossible, not just unlikely.' },
+      { id: 't3', title: 'Environmental Triggers', desc: 'Certain people, places, and apps that pull you back in', notes: 'Environmental triggers are the external settings — people, places, and spaces — that reliably pull someone toward their addiction. The pub for someone struggling with alcohol. The casino floor for someone struggling with gambling. A specific app on your phone that always seems to lead somewhere you didn\'t plan on going.\n\nWhat makes environmental triggers distinct from other types is that they\'re largely outside of you — they exist in the world, not just in your head. That\'s actually useful news, because it means you can often change your relationship to them without needing a change of heart first. You don\'t have to win an internal battle against the casino; you can simply stop driving there.\n\nThe same logic extends to digital environments. An app isn\'t a neutral tool if it reliably functions as your on-ramp to relapse — it\'s an environment, just like the pub or the casino, and it deserves to be treated with the same seriousness. If a place or a platform consistently leads you somewhere you don\'t want to go, the most effective response is often the simplest one: stop going.' },
+      { id: 't4', title: 'Physical Triggers', desc: 'Hunger and biology open the door — but they\'re never the whole story', notes: 'Sometimes there are real biological triggers behind addictive behavior — hunger, physical tension, biological drives that genuinely exist in the body. These aren\'t imaginary, and pretending otherwise doesn\'t help anyone.\n\nBut biology is never the whole story. If physical need alone caused addiction, every person with a biological drive would become an addict — and that clearly isn\'t the case. Physical triggers function as an entry point, not a cause. They open a door; they don\'t force you through it.\n\nBecause the physical dimension is real, it has to be addressed on its own terms. You can\'t out-think a physical appetite — you have to physically deal with it. What that might look like is fasting in a way that causes hunger, since physical hunger reduces all other cravings. Or perhaps you focus on finding a halal outlet that meets the underlying need in a permissible way.\n\nThe goal isn\'t to deny that the body has real needs. It\'s to reduce or meet those needs honestly, before they get rerouted into something destructive.' },
+      { id: 't5', title: 'Spiritual Triggers', desc: 'The emptiness that shows up when you drift from prayer and Quran', notes: 'Spiritual triggers are some of the hardest to diagnose, because they don\'t announce themselves the way hunger or boredom do. They usually show up as a kind of emptiness — a vague unease that surfaces when prayers are missed or delayed, or when there\'s been real distance from the Quran.\n\nThat emptiness isn\'t just sadness. It\'s a specific kind of hollowness that the soul registers when it isn\'t being fed, and it often triggers a desire to escape — to fill the gap with something, anything, that provides quick relief. Addictive behavior is frequently just that escape wearing a different costume.\n\nThe encouraging flip side is that this works in reverse too. Giving the soul real spiritual nutrition — consistent prayer, regular time with the Quran, dhikr, sincere dua — often removes the desire for the addiction directly, without a separate fight against the behavior itself. You\'re not just adding a positive habit alongside the struggle; you\'re treating the emptiness that was driving it in the first place. Sometimes the most effective relapse prevention isn\'t resistance — it\'s nourishment.' },
+      { id: 't6', title: 'Positive Triggers', desc: 'The same mechanism that fuels addiction can fuel your good habits', notes: 'Everyone needs reminders. The same way a trigger can flare up an addiction, a trigger can just as easily flare up a good habit you\'re trying to build — triggers themselves are neutral; what matters is what they\'re wired to.\n\nThis means your environment can work for you instead of against you. If your surroundings constantly remind you of your goals — a Quran left open on the table, workout clothes laid out the night before, a reminder note on your mirror — those small visual and physical cues make the good habit easier to remember, and easier to act on, without requiring extra willpower each time.\n\nThis is the same principle environmental and physical triggers run on, just pointed in the opposite direction. Instead of only removing the cues that pull you toward addiction, deliberately plant cues that pull you toward the person you\'re trying to become. A surrounding full of positive triggers does a lot of the discipline work for you before you even have to think about it.' },
+      { id: 't7', title: 'Understanding Withdrawal', desc: 'Know what your body and mind will actually go through before you stop', notes: 'Quitting an addiction doesn\'t just affect your willpower — it affects your body and brain chemistry too, and that\'s something worth planning for rather than being surprised by. Withdrawal is the set of physical and psychological symptoms that show up when a substance or behavior your system has adapted to is suddenly reduced or removed.\n\nNot all withdrawal is equal, and that difference matters. Some addictions — alcohol and certain sedatives among them — can produce withdrawal severe enough to be medically dangerous, even fatal, without proper supervision. Others, including most behavioral addictions and many substances, produce withdrawal that\'s genuinely uncomfortable — irritability, fatigue, anxiety, disrupted sleep, intense cravings — but not physically dangerous. Knowing which category your situation falls into isn\'t optional. It\'s the first real step of the plan.\n\nThis is exactly why planning ahead matters so much. Go in blind, and withdrawal can feel like proof that something has gone badly wrong, when in reality it\'s often just the expected, temporary cost of your body recalibrating. Go in with a plan, and the same symptoms become something you were already prepared to move through.\n\nPart of that plan should be a support system — people who know what you\'re going through and can check on you, talk you through a hard night, or simply keep you accountable. And if there\'s any chance your withdrawal could be medically serious, that plan must include professional medical help, not just willpower and good intentions. Recovery is brave. It doesn\'t have to be reckless.' },
     ]
   },
   {
-    id: 'habits', icon: '⚡', type: 'general',
-    title: 'Building Better Habits',
-    desc: 'Replace old patterns with life-giving ones',
+    id: 'strategy', icon: '🛠️', type: 'general',
+    title: 'Building Your Recovery Strategy',
+    desc: 'Practical tools to map your path out and make it stick',
     topics: [
-      { id: 'h1', title: 'The Habit Loop',                desc: 'Cue, routine, reward — and how to rewire it',               videoId: '', notes: 'Charles Duhigg\'s habit loop explains almost every automatic behaviour. Learn to isolate each component and substitute a healthier routine while keeping the same cue and reward.' },
-      { id: 'h2', title: 'Replacement Behaviours',        desc: 'Finding healthy substitutes that actually stick',            videoId: '', notes: 'The most effective way to quit a habit is to replace it. Discover the criteria for a good replacement behaviour and how to match the psychological payoff of your old one.' },
-      { id: 'h3', title: 'Morning Routines for Recovery', desc: 'Starting each day with intention and structure',             videoId: '', notes: 'The first hour of your day sets the neurological tone. Build a morning routine that primes your brain for discipline, clarity, and gratitude.' },
-      { id: 'h4', title: 'Exercise & Recovery',           desc: 'How physical movement heals the addicted brain',             videoId: '', notes: 'Exercise is one of the most scientifically validated interventions for addiction recovery — it restores dopamine sensitivity, reduces anxiety, and rewires reward pathways.' },
-      { id: 'h5', title: 'Sleep & Healing',               desc: 'The underrated foundation of sustained recovery',            videoId: '', notes: 'Sleep deprivation amplifies cravings and impairs decision-making by up to 40%. Learn sleep hygiene strategies specifically tailored for those in recovery.' },
-      { id: 'h6', title: 'Social Connections',            desc: 'Building a support network that lifts you',                  videoId: '', notes: 'Connection is the opposite of addiction. Research consistently shows that the quality of your relationships predicts recovery outcomes more than almost any other factor.' },
-    ]
-  },
-  {
-    id: 'mentalhealth', icon: '💙', type: 'general',
-    title: 'Mental Health',
-    desc: 'Emotional wellbeing and inner resilience',
-    topics: [
-      { id: 'm1', title: 'Anxiety & Addiction',           desc: 'The feedback loop and how to break it',                     videoId: '', notes: 'Anxiety and addiction fuel each other in a vicious cycle. Understand the neurological overlap and learn integrated strategies that address both simultaneously.' },
-      { id: 'm2', title: 'Depression & Recovery',         desc: 'Navigating low mood without returning to old habits',        videoId: '', notes: 'Post-acute withdrawal often includes depression as the brain recalibrates. Distinguish normal adjustment from clinical depression and explore healthy interventions.' },
-      { id: 'm3', title: 'Rebuilding Self-Worth',         desc: 'Healing shame and restoring confidence',                     videoId: '', notes: 'Addiction erodes self-image. This video explores practical, research-backed ways to rebuild a healthy sense of self — beyond just stopping the behaviour.' },
-      { id: 'm4', title: 'Managing Shame & Guilt',        desc: 'Turning self-judgment into self-compassion',                 videoId: '', notes: 'Shame ("I am bad") drives relapse. Guilt ("I did something bad") can motivate change. Learn to transform corrosive shame into constructive accountability.' },
-      { id: 'm5', title: 'Emotional Regulation',          desc: 'Feeling emotions without being ruled by them',               videoId: '', notes: 'Many addictions are rooted in the inability to tolerate difficult emotions. DBT-based skills for sitting with discomfort without acting it out.' },
-      { id: 'm6', title: 'When to Seek Help',             desc: 'Recognising when professional support is needed',            videoId: '', notes: 'Recovery doesn\'t have to be done alone. This video outlines the signs that indicate professional therapeutic or psychiatric support would significantly improve outcomes.' },
-    ]
-  },
-  {
-    id: 'islamic', icon: '🤲', type: 'general',
-    title: 'Islamic Guidance',
-    desc: 'Spiritual wisdom for the path of recovery',
-    topics: [
-      { id: 'i1', title: 'Tawbah: The Power of Repentance', desc: 'Returning to Allah after falling short',                  videoId: '', notes: 'Tawbah is not a one-time event but a continuous turning of the heart. Explore the conditions of sincere repentance and Allah\'s limitless mercy for those who return.' },
-      { id: 'i2', title: 'Controlling the Nafs',             desc: 'Islamic psychology of self-discipline',                   videoId: '', notes: 'Islam describes three states of the nafs — the commanding, the self-reproaching, and the tranquil soul. Understand where you are and how to ascend.' },
-      { id: 'i3', title: 'Quranic Strength & Patience',      desc: 'Verses that carry you through hardship',                  videoId: '', notes: 'A selection of powerful Quranic ayaat on sabr, perseverance, and the promise that with every hardship comes ease — explored in the context of addiction recovery.' },
-      { id: 'i4', title: 'Salah as an Anchor',               desc: 'How prayer stabilises and heals the heart',               videoId: '', notes: 'Regular salah restructures your day, interrupts compulsive cycles, and creates a daily moment of accountability and surrender. Explore its role as a recovery pillar.' },
-      { id: 'i5', title: 'Brotherhood & Sisterhood',          desc: 'The role of community in recovery',                       videoId: '', notes: 'The Prophet ﷺ described the believers as one body. Explore how to seek righteous company, use your community for accountability, and support others in their struggle.' },
-      { id: 'i6', title: 'Duas for Overcoming Addiction',    desc: 'Supplications for strength and clarity',                  videoId: '', notes: 'A collection of authentic duas for seeking strength against temptation, clarity of mind, a pure heart, and gratitude in times of struggle. With Arabic, transliteration, and translation.' },
-    ]
-  },
-
-  // ── SPECIFIC ─────────────────────────────────
-  {
-    id: 'pornography', icon: '🔒', type: 'specific',
-    title: 'Pornography',
-    desc: 'Breaking free from pornography addiction',
-    topics: [
-      { id: 'p1', title: 'Understanding the Addiction',   desc: 'How pornography rewires the brain over time',               videoId: '', notes: 'Pornography activates the same neural reward pathways as drugs. Understand escalation, desensitisation, and why many find it harder to quit than substances.' },
-      { id: 'p2', title: 'Effects on the Brain',          desc: 'Desensitisation, escalation, and dopamine',                 videoId: '', notes: 'Neuroimaging studies show measurable structural changes in the brains of heavy pornography users. This video breaks down the science in plain language.' },
-      { id: 'p3', title: 'Effects on Relationships',      desc: 'How it damages intimacy and trust',                         videoId: '', notes: 'Pornography distorts expectations, reduces empathy, and erodes emotional and physical intimacy. Explore the evidence and pathways to healing.' },
-      { id: 'p4', title: 'Breaking the Cycle',            desc: 'Practical steps to quit and stay quit',                     videoId: '', notes: 'A step-by-step approach: content filtering, accountability, pattern interruption, addressing underlying emotional needs, and rebuilding healthy sexuality.' },
-      { id: 'p5', title: 'Islamic Perspective on Gaze',   desc: 'Guarding the eyes and purifying the heart',                 videoId: '', notes: 'The concept of ghayrul-basar (lowering the gaze) as both a spiritual practice and a practical behavioural technique. What the scholars say about this struggle.' },
-      { id: 'p6', title: 'Accountability & Support',      desc: 'You don\'t have to fight this alone',                       videoId: '', notes: 'Accountability partners, structured check-ins, and community support dramatically improve outcomes. How to find and use accountability without shame.' },
-    ]
-  },
-  {
-    id: 'socialmedia', icon: '📱', type: 'specific',
-    title: 'Social Media',
-    desc: 'Reclaiming your attention and presence',
-    topics: [
-      { id: 'sm1', title: 'How Social Media Hijacks You', desc: 'The psychology and design of infinite scroll',              videoId: '', notes: 'Variable reward schedules, social validation loops, and infinite scroll are deliberately engineered to maximise time-on-app. Understand what you\'re up against.' },
-      { id: 'sm2', title: 'Signs of Addiction',           desc: 'Recognising when use has become compulsive',                videoId: '', notes: 'From phantom vibrations to anxiety when the phone isn\'t nearby — explore the diagnostic criteria for social media addiction and an honest self-assessment.' },
-      { id: 'sm3', title: 'Digital Detox Strategies',     desc: 'Practical steps to reduce and restructure use',             videoId: '', notes: 'Proven strategies: app timers, phone-free zones, batching notifications, removing apps from the home screen, and the 30-day reset protocol.' },
-      { id: 'sm4', title: 'FOMO & Comparison Culture',    desc: 'Breaking free from social anxiety and envy',                videoId: '', notes: 'Social comparison on curated feeds fuels anxiety and low self-worth. Cognitive reframes and practical habits to protect your mental health online.' },
-      { id: 'sm5', title: 'Healthy Boundaries Online',    desc: 'Using social media on your own terms',                      videoId: '', notes: 'Social media doesn\'t have to be all-or-nothing. Learn to set intentional rules for use that preserve benefits while eliminating the compulsive loop.' },
-      { id: 'sm6', title: 'Building Real Connections',    desc: 'Investing in relationships that nourish you',               videoId: '', notes: 'Shallow online interaction cannot replace deep real-world connection. Practical steps to reinvest social energy into meaningful offline relationships.' },
-    ]
-  },
-  {
-    id: 'gaming', icon: '🎮', type: 'specific',
-    title: 'Gaming',
-    desc: 'Finding balance and real-world purpose',
-    topics: [
-      { id: 'g1', title: 'When Gaming Becomes Addiction', desc: 'The line between passion and compulsion',                   videoId: '', notes: 'Gaming disorder was recognised by the WHO in 2019. Explore the diagnostic criteria, how to distinguish healthy engagement from addictive use, and risk factors.' },
-      { id: 'g2', title: 'Psychology of Game Design',     desc: 'How games are engineered to keep you playing',             videoId: '', notes: 'Variable rewards, progression systems, social pressure, and FOMO mechanics are deliberately designed. Understanding the design makes the hooks visible.' },
-      { id: 'g3', title: 'Setting Healthy Limits',        desc: 'Evidence-based strategies for moderation',                  videoId: '', notes: 'Effective approaches to reducing gaming: time-blocking, session planning, removing games from easily accessible devices, and understanding personal triggers.' },
-      { id: 'g4', title: 'Finding Fulfilment Elsewhere',  desc: 'Discovering meaning and achievement beyond screens',        videoId: '', notes: 'Games provide achievement, progress, and community — legitimate needs. This video maps those needs and helps you find real-world equivalents.' },
-      { id: 'g5', title: 'Social Isolation & Gaming',     desc: 'Reconnecting with the physical world',                      videoId: '', notes: 'For many, gaming fills a void left by loneliness or social anxiety. Explore the relationship between gaming, isolation, and how to build a fulfilling offline social life.' },
-      { id: 'g6', title: 'Parent\'s Guide',               desc: 'Supporting young people with gaming addiction',             videoId: '', notes: 'Practical guidance for parents: how to have conversations without conflict, set limits that stick, and help young people develop a healthy relationship with games.' },
-    ]
-  },
-  {
-    id: 'smoking', icon: '🚭', type: 'specific',
-    title: 'Smoking & Vaping',
-    desc: 'Freeing yourself from nicotine dependency',
-    topics: [
-      { id: 'sk1', title: 'Why Nicotine is So Addictive', desc: 'The powerful grip of tobacco dependency',                   videoId: '', notes: 'Nicotine reaches the brain in seconds, triggering dopamine release. Understand physical dependency, psychological cravings, and why quitting feels so hard.' },
-      { id: 'sk2', title: 'Health Impact',                 desc: 'What smoking and vaping do to your body',                  videoId: '', notes: 'A clear-eyed look at the short and long-term health effects — from cardiovascular disease to lung cancer — and the remarkable recovery that begins within hours of quitting.' },
-      { id: 'sk3', title: 'Quitting Strategies',           desc: 'Methods with the strongest evidence base',                  videoId: '', notes: 'Cold turkey, NRT, medication, and combination approaches — a comparative review of what works, for whom, and what to pair with behavioural support.' },
-      { id: 'sk4', title: 'Managing Nicotine Cravings',    desc: 'Hour by hour, day by day',                                  videoId: '', notes: 'Most nicotine cravings last under 3 minutes. Learn the immediate techniques — the 6Ds (Delay, Deep breathe, Drink water, Do something, Distract, Discuss) — that carry you through.' },
-      { id: 'sk5', title: 'Vaping: Myths vs. Reality',     desc: 'Is vaping a safer alternative?',                           videoId: '', notes: 'The evidence on vaping health risks, its role as a cessation tool vs. a gateway to continued nicotine dependency, and what the latest research says.' },
-      { id: 'sk6', title: 'Life After Quitting',           desc: 'The remarkable recovery timeline of your body',             videoId: '', notes: 'From 20 minutes (heart rate normalises) to 10 years (lung cancer risk halves) — the inspiring physiological recovery that begins the moment you stop.' },
-    ]
-  },
-  {
-    id: 'substances', icon: '⚠️', type: 'specific',
-    title: 'Substances & Alcohol',
-    desc: 'Understanding and overcoming dependency',
-    topics: [
-      { id: 'sub1', title: 'Understanding Substance Use', desc: 'What drives dependency and addiction',                       videoId: '', notes: 'Substance use disorders exist on a spectrum. Explore the biopsychosocial model — how genetics, trauma, mental health, and environment interact to create dependency.' },
-      { id: 'sub2', title: 'Alcohol & the Muslim',        desc: 'Islamic perspective on intoxicants',                        videoId: '', notes: 'The Quranic prohibition and scholarly discussion, the shame and secrecy that many Muslims carry, and a compassionate framework for seeking help without judgment.' },
-      { id: 'sub3', title: 'Recognising Dependency',      desc: 'An honest assessment framework',                            videoId: '', notes: 'The CAGE questionnaire, AUDIT tool, and other clinically validated self-assessments to evaluate whether use has become a dependency requiring structured support.' },
-      { id: 'sub4', title: 'Harm Reduction',              desc: 'Practical approaches that save lives',                      videoId: '', notes: 'Abstinence is the goal but harm reduction saves lives in the meantime. A pragmatic, evidence-based overview without moral judgment.' },
-      { id: 'sub5', title: 'Detox & Withdrawal',          desc: 'What to know before you stop',                              videoId: '', notes: 'Alcohol and benzodiazepine withdrawal can be medically dangerous. Understand when supervised medical detox is necessary and what to expect.' },
-      { id: 'sub6', title: 'Finding Support',             desc: 'Treatment options and community resources',                  videoId: '', notes: 'From 12-step programmes to SMART Recovery, therapeutic communities, and Muslim-specific counselling. How to find the right level of care.' },
-    ]
-  },
-  {
-    id: 'food', icon: '🍽️', type: 'specific',
-    title: 'Food & Sugar',
-    desc: 'Healing your relationship with eating',
-    topics: [
-      { id: 'fd1', title: 'The Science of Food Addiction', desc: 'Why certain foods are engineered to be irresistible',      videoId: '', notes: 'Ultra-processed foods activate the same brain circuits as drugs. Understand hyperpalatability, the bliss point, and why "just eat less" advice fails.' },
-      { id: 'fd2', title: 'Sugar & the Brain',             desc: 'How sugar mimics patterns of drug dependency',             videoId: '', notes: 'Research on sugar\'s effects on dopamine, opioid receptors, and reward circuits — and what this means for cravings, withdrawal-like symptoms, and habitual overconsumption.' },
-      { id: 'fd3', title: 'Emotional Eating',              desc: 'Using food to cope — and healthier alternatives',          videoId: '', notes: 'Food is often used to manage boredom, stress, loneliness, and anxiety. Identify your emotional eating patterns and build an alternative coping toolkit.' },
-      { id: 'fd4', title: 'A Healthy Food Relationship',   desc: 'Nourishment without obsession or guilt',                   videoId: '', notes: 'Beyond dieting: how to develop a balanced, non-compulsive relationship with food that nourishes the body without feeding anxiety or guilt.' },
-      { id: 'fd5', title: 'Mindful Eating',                desc: 'Presence and intentionality at mealtimes',                 videoId: '', notes: 'Eating while distracted dramatically increases consumption. Mindful eating practices from research and Islamic etiquette (eating slowly, sitting, saying Bismillah).' },
-      { id: 'fd6', title: 'Islamic Moderation',            desc: 'The prophetic guidance on food and the stomach',           videoId: '', notes: 'The famous hadith on filling one-third of the stomach with food, one-third with water, and one-third with air — and its striking alignment with modern nutritional science.' },
+      { id: 's1', title: 'Mapping Out Addiction', desc: 'Build a path with no triggers left on it at all', notes: 'Once you know your triggers, the next step is knowing their opposites. Purification is built on actively opposing whatever leads you toward relapse — if privacy is the problem, become more public. If your phone is the problem, restrict your phone. If a friend is the problem, create real distance from that friend.\n\nPicture your lifestyle as a path, with triggers scattered along it like landmarks pulling you toward the land of addiction. The goal isn\'t simply to resist the addiction when you reach it — it\'s to redesign the path so none of those landmarks are on it anymore. Not restraint at the final moment, but avoidance of everything leading up to that moment.\n\nThese objectives need to be clear in your mind even before you know exactly how to build the path there. You should also look at what good habits are currently missing — habits that would have carried you further away from the land of addiction in the first place — and deliberately add them in to replace the bad habits you\'re leaving behind. A map isn\'t complete with only the starting point marked, you need to mark the destination as well'},
+      { id: 's2', title: 'Hacking the Addiction Cycle', desc: 'The dopamine loop can be rebuilt to work for you, not against you', notes: 'The same dopamine cycle that drives addiction can be deliberately hacked to work in your favor. James Clear\'s Atomic Habits breaks this down through four stages that mirror the addiction cycle almost exactly: cue, craving, response, and reward.\n\nTo build a good habit, make the cue obvious — put it somewhere you can\'t miss. Make the craving attractive — pair the habit with something you already enjoy. Make the response easy — reduce the number of steps between deciding and doing. Make the reward satisfying — give yourself immediate, visible proof of progress, since delayed rewards are hard for the brain to chase. For example, if you want to build the habit of reading Quran: leave the mushaf open on your pillow (obvious cue), play your favorite reciter\'s voice to pair it with a sound you love (attractive craving), commit to just one page instead of a whole juz so starting feels effortless (easy response), and track your streak on a visible calendar (satisfying reward).\n\nTo break a bad habit, run the same four levers in reverse: make the cue invisible, make the craving unattractive, make the response difficult, and make the reward unsatisfying. If late-night Instagram is the habit you\'re breaking: log out after every session so the app icon stops cueing an instant open (invisible cue), follow accounts that make you feel worse instead of better so scrolling loses its appeal (unattractive craving), delete the app and require a fresh download each time (difficult response), and mute likes and notifications so there\'s nothing rewarding waiting for you when you check (unsatisfying reward). Because this is the exact machinery addiction already uses to run itself, you\'re not fighting an unfamiliar system — you\'re redirecting a system you already understand. The cycle itself isn\'t the enemy. It\'s a tool, and tools can be picked up by either side.' },
+      { id: 's3', title: 'Habit Stacking', desc: 'Attach a weak habit to a strong one that already runs on autopilot', notes: 'Habit stacking means attaching a weak, new habit onto a strong habit you already do automatically, every single day without fail. The existing habit does the hard work of remembering for you — all the new habit has to do is ride along.\n\nLeaving your phone outside the bathroom works because brushing your teeth or showering already happens daily without a reminder. Making dua before sleep works for the same reason — sleep is one of the most reliable habits a person has, so anything stacked onto it inherits that reliability.\n\nThe key is finding a part of your daily routine you never skip, and then physically or mentally attaching the new habit to that exact moment — not to a vague intention like "sometime during the day." A habit with no fixed anchor point competes for your attention against everything else going on. A habit stacked onto something unbreakable doesn\'t have to compete at all.' },
+      { id: 's4', title: 'Hard Rules vs. Soft Rules', desc: 'Hard rules can\'t be broken. Soft rules just make the addiction less convenient.', notes: 'There are two kinds of rules worth building into your recovery: hard rules and soft rules. Hard rules can never be broken by you alone — a content blocker with a password held by someone else, for example. Soft rules are self-enforced; you set them, and you\'re trusted to keep them.\n\nA soft rule might sound like: I will only watch Netflix in the living room, on the big screen. You already know Netflix can be a trigger, but this rule weakens its pull by removing the privacy and convenience that made it dangerous in the first place. Another example: I will never eat at the hookah lounge. You know that if you go, you\'ll smoke — so instead of relying on willpower in the moment, you restrict the addiction to a far less convenient, far less accessible form.\n\nNeither rule type eliminates the temptation outright. What they do is raise the cost of giving in, just enough that in most ordinary moments, the extra inconvenience is what actually stops you — not a fresh act of willpower every single time.\n\nOne mistake people make is writing a single giant rule — "stop being addicted" — and expecting it to hold any weight on its own. It won\'t, because it\'s not actually a rule, it\'s a wish. You don\'t move a mountain by declaring it moved. You move it by amassing pebbles, one at a time, until their combined weight is the mountain. Each small, specific rule you add is a pebble: no phone in the bedroom, no browsing alone after midnight, no going to that one lounge, no unsupervised downtime on weekends. None of them look like much by themselves. Stacked together, they become something a single broad rule never could — a structure with no gaps left for the addiction to slip through.' },
+      { id: 's5', title: 'The Power of Friction', desc: 'Addiction floods in wherever friction disappears', notes: 'Addiction takes hold wherever all the friction holding you back from a behavior disappears. Under normal circumstances, a whole set of mental, moral, physical, and spiritual roadblocks naturally stand between you and a destructive action. When those roadblocks erode — one by one, often without you noticing — addiction flows in freely, because nothing is left to slow it down.\n\nThe practical response is to deliberately add friction back in. If late-night phone scrolling is your trigger, charge your phone in another room overnight, so acting on the urge means physically getting up and leaving your bed. If a particular app is the problem, delete it after every use — logging back in and re-downloading it each time adds just enough delay for the urge to lose its grip before you reach the content. Every extra step you insert between impulse and action is a chance for the impulse to lose momentum before it reaches you.\n\nFor positive habits, run the exact same principle in reverse: remove friction instead of adding it. Lay out your gym clothes, shoes, and socks the night before and leave them in your car, so the next morning all you have to do is get in and drive. Better still, if your gym happens to be on your route home from work or school, or within walking distance, the friction drops even further — and the habit all but builds itself.' },
+      { id: 's6', title: 'Algorithm Hacking', desc: 'Retrain the algorithm that\'s been quietly training you', notes: 'Social media algorithms play a massive role in many addictions today, which makes learning to hack them back a genuinely important skill. Start by very intentionally sitting somewhere public — maybe in front of family — and clear your previous watch and search history completely.\n\nFrom there, actively engage with better content on purpose: like, comment, and follow accounts and channels that align with who you\'re trying to become. Repeat this process over several sessions, not just once. Then go through your explore or recommendation pages and mark "not interested" on anything even remotely triggering. Set yourself a firm rule: the instant triggering content appears, you swipe past it immediately, with zero hesitation and zero scrolling back.\n\nDo this consistently for a few days, and the algorithm — which is built entirely on tracking your engagement — starts reconfiguring itself around your new signals. The same system that was quietly working against you starts working for you instead. It isn\'t magic; it\'s just feeding it different data, on purpose, until the data it has on you changes.' },
+      { id: 's7', title: 'The MVP of Habit Building', desc: 'Set the bar so low that starting becomes impossible to skip', notes: 'New habits are hard to start, which is exactly why you need a minimum viable version — the smallest possible action that still counts as a win. Define, in advance, the absolute minimum required for you to say you successfully did the habit today.\n\nIf your goal is going to the gym, the minimum might simply be: walk through the door for one minute. Realistically, once you\'re actually standing inside the gym, you\'re not going to turn around after sixty seconds — you\'ll very likely do far more. But setting the bar at one minute tricks your brain into believing the task is smaller and easier than it actually is, which is often the only thing standing between you and starting at all.\n\nThere\'s a second benefit hiding in this trick: starting something, even for a few minutes, generates its own momentum. Motion creates more motion. The hardest part of almost any habit is never the middle of it — it\'s the first sixty seconds. Make those sixty seconds as close to effortless as you can, and the rest tends to take care of itself.' },
+      { id: 's8', title: 'Separation of Duties', desc: 'Don\'t scroll at the gym. Don\'t watch TV at the mosque.', notes: 'It\'s often harder to change behavior than it should be, and a big reason why is that we use the same tools and the same spaces for everything. When one space serves ten different purposes, the brain gets confused about what\'s supposed to happen there and tends to default toward whichever purpose is easiest — usually not the one you intended.\n\nSeparating your tasks by space fixes this. You wouldn\'t go to the gym to scroll, and you wouldn\'t go to the mosque to watch TV — those places have a clear, singular function, and your brain respects that automatically. You can apply the exact same compartmentalization to the rest of your life. Sit in one specific spot in the house to read Quran, a different spot to work, and a different spot to unwind and relax.\n\nEven if all three of those activities technically happen on the same device, giving each one its own physical space creates something like a Quran room, a work room, and an entertainment room in your mind. The brain compartmentalizes far more easily by location than by intention alone — so let location do the work intention struggles to do by itself.' },
+      { id: 's9', title: 'How to Deal with Change', desc: 'Build uncertainty into the plan before life forces it on you', notes: 'Life changes constantly, and one of the most underrated recovery skills is simply expecting that. A plan built as if your circumstances will stay perfectly stable is a plan that\'s already starting to crack the moment anything shifts.\n\nThe fix is to build some uncertainty into your planning from the start — especially around things you can already see coming. Travel disrupts routines and removes familiar structure. Guests change the privacy and rhythm of your home. Events bring unusual stress, unusual schedules, and unusual access to triggers you don\'t normally encounter.\n\nNone of these need to catch you off guard. If you know a trip, a visitor, or an event is coming, you can plan for the specific triggers that situation is likely to bring, rather than discovering them in real time with no plan at all. Recovery built only for ordinary days will struggle on extraordinary ones — so plan for the extraordinary ones too, in advance, while you still have a clear head to do it.' },
+      { id: 's10', title: 'What Does Recovery Actually Look Like?', desc: 'You shouldn\'t be struggling all the time — here\'s what that means', notes: 'Real recovery follows a fairly predictable shape: forced restraint at the start, followed by restrictions that slowly loosen over time, followed eventually by a return to normal life. At no point in a healthy recovery should you be struggling constantly, all the time, indefinitely. Constant struggle is a sign, not a feature.\n\nIf you\'ve followed a plan — mapped your triggers, built your rules, added friction, removed friction where it matters — and you\'re still struggling at every turn, it usually means one specific thing: you\'ve discovered a trigger that wasn\'t accounted for, or something got missed in the original plan. That\'s not a failure of the whole approach. It\'s new information.\n\nThe right response isn\'t to grit your teeth and push through the same way, harder. It\'s to account for the new variable and re-path yourself, so you\'re no longer walking straight into that version of the addiction from that same angle again. Recovery isn\'t a single battle you eventually win through endurance — it\'s a route you keep refining until the destructive road simply isn\'t on it anymore.' },
+      { id: 's11', title: 'I Still Got Triggered, Now What?', desc: 'There\'s a point of no return — your job is to catch yourself before it', notes: 'You mapped your triggers. You made a plan to avoid them. And somehow, whether a new trigger showed up or an old habit just didn\'t stick, you\'re triggered anyway. So what now?\n\nFirst, understand that triggers follow a progression, and there\'s a point of no return inside it. Being mildly triggered becomes a passing thought. The passing thought becomes an idea. The idea becomes a determination. The determination becomes an obsession. Early in that chain, redirection is easy. Once it hardens into a determination, it becomes very difficult to turn back. Your job is to catch yourself as early in the process as you possibly can.\n\nIf you do catch the temptation in time, the single most effective thing you can do is step out of your current environment. Sometimes that\'s as simple as calling a friend or family member. Discord and WhatsApp support groups are especially useful here, since members in different time zones mean you can usually find support at any hour. Other times you genuinely need to leave the building — go for a walk, go for a drive, physically remove yourself from where you are.\n\nThe goal in all of this is the same: break the pattern, and step outside the frame of the self. The self is the thing being tempted, and talking to someone else or moving to a new environment is one of the fastest ways to enter a new frame of mind before the obsession takes hold.\n\nAnd never forget that Allah is always available to speak to. Whatever the problem is, the solution to it is already available with Him — you just have to turn and ask.' },
+      { id: 's12', title: 'What to Do If You Relapse', desc: 'One relapse doesn\'t erase your progress — it\'s data, not defeat', notes: 'You did the research, mapped your triggers, built the habits — and you still fell short. So what now? Another attempt doomed to fail? Back to square one? No.\n\nBefore the relapse, you likely saw real improvement. Things were getting easier. Throwing all of that away and hitting reset on everything you built is exactly what Shaitan wants you to do — convince you that one slip erases every gain that came before it. It doesn\'t.\n\nSit back and think it through calmly. What went wrong? What new trigger showed up that your original plan didn\'t account for? How do you avoid it going forward? Map it out again. Rebuild the habit stack again. This isn\'t starting over — it\'s refining the same plan with new information.\n\nOne user went from a 14-day max streak to 56 days almost immediately after applying these techniques, before eventually relapsing. He remapped his triggers and hit 56 days again. He remapped once more, and has been addiction-free ever since. The pattern that got him there wasn\'t perfection — it was refusing to stop refining.\n\nYou may make mistakes along the way. But Allah rewards the effort itself, for as long as you\'re willing to keep making it.' },
     ]
   },
 ];
 
 // ──────────────────────────────────────────────
-// STATE
+// FLATTENED READING ORDER (for prev/next)
 // ──────────────────────────────────────────────
-let currentCategoryId = null;
+const flatTopics = categories.flatMap(cat => cat.topics.map(t => ({ ...t, catId: cat.id })));
 
 // ──────────────────────────────────────────────
 // ROUTER
@@ -528,33 +381,15 @@ function showView(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function showHome() {
+function showHome(focusCatId) {
   showView('view-home');
-}
-
-function showCategory(catId) {
-  const cat = categories.find(c => c.id === catId);
-  if (!cat) return;
-  currentCategoryId = catId;
-
-  document.getElementById('cat-bar-title').textContent = cat.title;
-  document.getElementById('cat-icon').textContent = cat.icon;
-  document.getElementById('cat-title').textContent = cat.title;
-  document.getElementById('cat-desc').textContent = cat.desc;
-
-  const list = document.getElementById('topic-list');
-  list.innerHTML = cat.topics.map((t, i) => `
-    <div class="topic-card ${t.videoId ? 'has-video' : ''}" onclick="showTopic('${catId}','${t.id}')">
-      <div class="topic-card-num">${t.videoId ? '▶' : i + 1}</div>
-      <div class="topic-card-body">
-        <div class="topic-card-title">${t.title}</div>
-        <div class="topic-card-desc">${t.desc}</div>
-      </div>
-      <div class="topic-card-arrow">›</div>
-    </div>
-  `).join('');
-
-  showView('view-category');
+  if (focusCatId) {
+    requestAnimationFrame(() => {
+      setAccordionOpen(focusCatId);
+      document.querySelector(`.accordion-item[data-cat-id="${focusCatId}"]`)
+        ?.scrollIntoView({ block: 'start' });
+    });
+  }
 }
 
 function showTopic(catId, topicId) {
@@ -568,56 +403,92 @@ function showTopic(catId, topicId) {
   document.getElementById('topic-desc').textContent = topic.desc;
   document.getElementById('topic-notes').textContent = topic.notes;
 
-  document.getElementById('topic-back-btn').onclick = () => showCategory(catId);
+  document.getElementById('topic-back-btn').onclick = () => showHome(catId);
 
-  const container = document.getElementById('video-container');
-  if (topic.videoId) {
-    container.innerHTML = `<iframe
-      src="https://www.youtube.com/embed/${topic.videoId}?rel=0&modestbranding=1&playsinline=1"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-      loading="lazy"
-    ></iframe>`;
-  } else {
-    container.innerHTML = `
-      <div class="video-placeholder">
-        <div class="video-placeholder-icon">🎬</div>
-        <div class="video-placeholder-text">Video Coming Soon</div>
-        <div class="video-placeholder-sub">This lesson is being prepared — check back soon.</div>
-      </div>`;
-  }
+  const index = flatTopics.findIndex(t => t.id === topicId);
+  const prev = flatTopics[index - 1];
+  const next = flatTopics[index + 1];
+  document.getElementById('article-nav').innerHTML = `
+    ${prev ? `<button class="article-nav-btn prev" onclick="showTopic('${prev.catId}','${prev.id}')">
+      <div class="article-nav-label">&#8592; Previous</div>
+      <div class="article-nav-title">${prev.title}</div>
+    </button>` : ''}
+    ${next ? `<button class="article-nav-btn next" onclick="showTopic('${next.catId}','${next.id}')">
+      <div class="article-nav-label">Next &#8594;</div>
+      <div class="article-nav-title">${next.title}</div>
+    </button>` : ''}
+  `;
 
   showView('view-topic');
 }
 
 // ──────────────────────────────────────────────
-// BUILD HOME GRIDS
+// ACCORDION (home)
 // ──────────────────────────────────────────────
-function buildGrids() {
-  const generalGrid   = document.getElementById('general-grid');
-  const specificGrid  = document.getElementById('specific-grid');
-
-  categories.forEach(cat => {
-    const card = document.createElement('div');
-    card.className = `cat-card ${cat.type}`;
-    card.onclick = () => showCategory(cat.id);
-    const videoCount = cat.topics.filter(t => t.videoId).length;
-    const badge = videoCount > 0
-      ? `<span style="font-size:11px;color:var(--primary);font-weight:700;">${videoCount} video${videoCount > 1 ? 's' : ''}</span>`
-      : `<span style="font-size:11px;color:var(--muted);">${cat.topics.length} topics</span>`;
-    card.innerHTML = `
-      <span class="cat-card-icon">${cat.icon}</span>
-      <div class="cat-card-title">${cat.title}</div>
-      <div class="cat-card-desc">${cat.desc}</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
-        ${badge}
-        <span style="font-size:18px;color:var(--primary);">›</span>
-      </div>`;
-    (cat.type === 'general' ? generalGrid : specificGrid).appendChild(card);
+function setAccordionOpen(catId) {
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    const body = item.querySelector('.accordion-body');
+    if (item.dataset.catId === catId) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    } else {
+      item.classList.remove('open');
+      body.style.maxHeight = '0px';
+    }
   });
 }
 
-buildGrids();
+function closeAllAccordions() {
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    item.classList.remove('open');
+    item.querySelector('.accordion-body').style.maxHeight = '0px';
+  });
+}
+
+function toggleAccordion(catId) {
+  const item = document.querySelector(`.accordion-item[data-cat-id="${catId}"]`);
+  if (item.classList.contains('open')) {
+    closeAllAccordions();
+  } else {
+    setAccordionOpen(catId);
+  }
+}
+
+function buildAccordion() {
+  const container = document.getElementById('topics-accordion');
+
+  container.innerHTML = categories.map(cat => `
+    <div class="accordion-item" data-cat-id="${cat.id}">
+      <div class="accordion-header" onclick="toggleAccordion('${cat.id}')">
+        <span class="accordion-icon">${cat.icon}</span>
+        <div class="accordion-header-body">
+          <div class="accordion-title">${cat.title}</div>
+          <div class="accordion-desc">${cat.desc}</div>
+          <div class="accordion-meta">${cat.topics.length} topics</div>
+        </div>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="topic-list">
+            ${cat.topics.map((t, i) => `
+              <div class="topic-card" onclick="showTopic('${cat.id}','${t.id}')">
+                <div class="topic-card-num">${i + 1}</div>
+                <div class="topic-card-body">
+                  <div class="topic-card-title">${t.title}</div>
+                  <div class="topic-card-desc">${t.desc}</div>
+                </div>
+                <div class="topic-card-arrow">›</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+buildAccordion();
 </script>
 </body>
 </html>
