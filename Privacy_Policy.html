@@ -26,47 +26,53 @@
 </head>
 <body>
 
-<h1>Privacy Policy for HUQ – Habits U Quit</h1>
+<h1>Privacy Policy for HUQ – Habits You Quit</h1>
+<p><em>Last updated: December 2, 2026</em></p>
 
 <div class="section">
 <h2>1. Introduction</h2>
-<p>This Privacy Policy describes how HUQ – Habits U Quit (“we,” “our,” or “us”) handles information in connection with your use of the mobile application (the “App”). By accessing or using the App, you acknowledge and agree to this Privacy Policy.</p>
+<p>This Privacy Policy describes how HUQ – Habits You Quit (“we,” “our,” or “us”) handles information in connection with your use of the mobile application (the “App”). By accessing or using the App, you acknowledge and agree to this Privacy Policy.</p>
 </div>
 
 <div class="section">
 <h2>2. Information We Collect</h2>
-<p>Your journal entries, habit tracking, and other recovery content are stored locally on your device and are not uploaded to our servers. However, the App does send a limited amount of other information off your device:</p>
+<p>By default, your journal entries, habit tracking, triggers, and other recovery content are stored only on your device. The App sends the following information off your device:</p>
 <ul>
-<li><strong>An anonymous account identifier</strong> — created automatically on first launch (via Firebase Anonymous Authentication) so your subscription and scholarship status can be checked. If you choose to sign in with Google or Apple, we also receive the name/email those providers share, and link it to this identifier.</li>
-<li><strong>Scholarship-extension requests</strong> — new subscriptions already include a free trial managed by the App Store/Play Store. If you've used that trial and ask for more time, we store the request (type and timestamp) tied to your account identifier so it can be reviewed. If approved, the extra time is granted as a promotional entitlement through our payment processor (RevenueCat) — see Section 4 — not by us directly.</li>
-<li><strong>Usage analytics</strong> — we use PostHog to understand how the App is used (e.g. which screens are opened, streak milestones reached), tied to your anonymous account identifier.</li>
+<li><strong>An account identifier</strong> — created automatically on first launch (via Firebase Anonymous Authentication) so your subscription status can be checked. If you choose to sign in with Google or Apple, we also receive the name and email address those providers share, and link them to this identifier.</li>
+<li><strong>Cloud backup of your recovery data (only if you sign in)</strong> — when you sign in with Google or Apple, the App backs up your recovery data — including journal entries, triggers, habits, goals, streaks, statistics, achievements, and reminders — to our cloud database (Google Firebase Cloud Firestore), linked to your account. This lets you restore your data if you reinstall the App or change devices. If you never sign in, nothing is backed up and your recovery data stays on your device. Deleting your account deletes this backup (see Section 3).</li>
+<li><strong>Subscription and purchase information</strong> — your account identifier is shared with our subscription provider (RevenueCat) along with your purchase history and subscription status, so the App can unlock access. See Section 4.</li>
+<li><strong>Usage analytics</strong> — we use PostHog to understand how the App is used (e.g. which screens are opened, streak milestones reached), linked to your account identifier. Analytics events do not include the text of your journal entries.</li>
 <li><strong>Crash and error reports</strong> — we use Sentry to receive crash reports and error logs, which can include device information and app stack traces, to help us fix bugs.</li>
 <li><strong>Feature configuration</strong> — the App fetches remote configuration flags to enable or disable features; this request does not include your personal content.</li>
 </ul>
-<p>We do not collect your name, email, or journal content unless you voluntarily provide it (e.g. by signing in or contacting support).</p>
+<p>Reminders and notifications are scheduled on your device and are not sent through our servers. App Lock (Face ID, fingerprint, or passcode) is handled entirely by your device's operating system; we never receive biometric data.</p>
 </div>
 
 <div class="section">
-<h2>3. Local Device Storage and Your Control</h2>
-<p>Your journal entries, habits, triggers, and day-to-day recovery data are stored on your device, not on our servers. Device-to-device transfer (if you use it) happens directly between your devices over a local WiFi connection, using an encryption key shared only via QR code — it does not pass through our servers.</p>
+<h2>3. Storage, Backup, and Your Control</h2>
+<p>Your recovery data is always stored on your device. If you have signed in, a copy is also kept in your cloud backup as described in Section 2. Device-to-device transfer (if you use it) happens directly between your devices over a local Wi-Fi connection, using an encryption key shared only via QR code — it does not pass through our servers.</p>
 <ul>
-<li>You can export your locally stored data at any time from Settings → Export My Data</li>
-<li>You can delete your account and all associated server-side records (anonymous identifier, any pending scholarship-extension request) at any time from Settings → Delete Account</li>
-<li>Data may be permanently deleted upon app removal or device reset</li>
+<li>You can export your data at any time from Settings → Export My Data</li>
+<li>You can delete your account at any time from Settings → Delete Account. This permanently deletes the data on your device, your cloud backup, your account identifier, and any other records we hold about you (including requests made through older versions of the App)</li>
+<li>You can also request deletion without the App by following the steps at <a href="https://ahsensidd.github.io/HUQ_Habits_U_Quit/Delete_Account.html">https://ahsensidd.github.io/HUQ_Habits_U_Quit/Delete_Account.html</a></li>
+<li>If you do not sign in, uninstalling the App or resetting your device permanently deletes your data</li>
 </ul>
+<p>We keep your cloud backup for as long as your account exists. Analytics and crash data are kept according to PostHog's and Sentry's retention settings and are used only to operate and improve the App.</p>
 <p>You assume responsibility for safeguarding your device and any locally stored data.</p>
 </div>
 
 <div class="section">
 <h2>4. Third-Party Services and Payments</h2>
-<p>The App uses third-party services for subscription management and payment processing (e.g., RevenueCat, Apple App Store, Google Play). Any free trial on a subscription is offered and managed entirely by the App Store or Play Store, not by us.</p>
-<p>These providers may process limited information necessary to complete transactions, including:</p>
+<p>We use the following service providers to operate the App. They process data on our behalf and only for the purposes described here:</p>
 <ul>
-<li>Subscription status and billing information</li>
-<li>Transaction metadata</li>
-<li>Device-related identifiers</li>
+<li><strong>Google Firebase</strong> — account sign-in and cloud backup</li>
+<li><strong>RevenueCat</strong> — subscription management</li>
+<li><strong>Apple App Store / Google Play</strong> — payment processing</li>
+<li><strong>PostHog</strong> — usage analytics</li>
+<li><strong>Sentry</strong> — crash reporting</li>
 </ul>
-<p>We do not collect or store payment details and disclaim responsibility for third-party data practices.</p>
+<p>Subscriptions, including any free trial, are purchased and billed through the App Store or Google Play. The App offers a free trial to people who tell us they are under 18 or in financial need. This is on the honor system: we do not ask for, collect, or verify any proof of age or income.</p>
+<p>We never receive or store your payment card details.</p>
 </div>
 
 <div class="section">
@@ -117,10 +123,10 @@
 <div class="section summary">
 <h2>Summary</h2>
 <ul>
-<li>Your journal entries and habit data stay on your device</li>
-<li>We use an anonymous account identifier, analytics (PostHog), and crash reporting (Sentry) to run and improve the App</li>
+<li>Your recovery data stays on your device unless you sign in, which turns on cloud backup</li>
+<li>We use an account identifier, analytics (PostHog), and crash reporting (Sentry) to run and improve the App</li>
 <li>We never sell your data</li>
-<li>You can export or delete your data at any time from Settings</li>
+<li>You can export your data, or delete your account and cloud backup, at any time from Settings</li>
 <li>No guaranteed results</li>
 </ul>
 </div>
